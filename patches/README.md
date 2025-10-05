@@ -1,0 +1,1 @@
+- eslint-plugin-import - this patch makes sure this plugin support new FlatConifg of ESLint. It's based off this PR: https://github.com/import-js/eslint-plugin-import/pull/2829.

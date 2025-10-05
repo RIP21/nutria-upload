@@ -1,0 +1,34 @@
+{
+  "name": "@nutria/eslint-config-react",
+  "description": "Nutria react eslint config",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": "./index.js"
+  },
+  "engines": {
+    "node": ">=20.12.2",
+    "pnpm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@eslint/compat": "1.4.0",
+    "@nutria/eslint-config-base": "workspace:*",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "6.1.1",
+    "globals": "16.4.0"
+  },
+  "devDependencies": {
+    "@types/eslint": "9.6.1",
+    "eslint": "9.37.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "eslint": ">=9.37.0",
+    "prettier": ">=3.6.2",
+    "typescript": ">=5.9.3"
+  }
+}

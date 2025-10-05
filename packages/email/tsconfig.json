@@ -1,0 +1,7 @@
+{
+  "extends": "@nutria/tsconfig/tsconfig.vite.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "exclude": ["node_modules", ".react-email"]
+}

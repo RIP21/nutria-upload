@@ -1,0 +1,11 @@
+{
+  "include": ["**/*.ts", "**/*.tsx"],
+  "extends": "@nutria/tsconfig/tsconfig.vite.json",
+  "compilerOptions": {
+    "types": ["vite/client"],
+    "baseUrl": ".",
+    "paths": {
+      "#*": ["./src/*"]
+    }
+  }
+}

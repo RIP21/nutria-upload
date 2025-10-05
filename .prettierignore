@@ -1,0 +1,23 @@
+# Ignore artifacts:
+build
+coverage
+dist
+storybook-static
+# From gitignore:
+node_modules
+.next
+artifacts
+cache
+.env.local
+.vercel
+.idea
+apps/landing/.env.local
+.vscode
+.DS_Store
+settings.json
+pnpm-lock.yaml
+# Sentry
+.sentryclirc
+out
+# Generated
+schema.graphql

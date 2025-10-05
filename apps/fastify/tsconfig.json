@@ -1,0 +1,3 @@
+{
+  "extends": "@nutria/tsconfig/tsconfig.server.json"
+}

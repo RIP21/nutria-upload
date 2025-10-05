@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+pnpm run precommit
+pnpm run dotenvx:encrypt
+git add '*.env.production'
+git add '*.env.development'
+git add '*.env.local'

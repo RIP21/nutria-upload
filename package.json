@@ -1,0 +1,63 @@
+{
+  "name": "nutria",
+  "version": "0.0.3",
+  "private": true,
+  "scripts": {
+    "build": "NX_LOAD_DOT_ENV_FILES=false nx run-many -t build",
+    "clean": "pnpm run clean:node_modules && pnpm run clean:lint && pnpm run clean:tsc && pnpm run clean:nx",
+    "clean:lint": "echo 'Deleting all eslint cache...' && find . -name '.eslintcache' -type d -prune -exec rm -rf '{}' +",
+    "clean:node_modules": "echo 'Deleting all node_modules in the repository...' && find . -name 'node_modules' -type d -prune -exec rm -rf '{}' +",
+    "clean:nx": "echo 'Deleting all nx cache...' && rm -rf .nx",
+    "clean:tsc": "echo 'Deleting all tsc cache...' && find . -name 'tsconfig.tsbuildinfo' -type d -prune -exec rm -rf '{}' +",
+    "dotenvx:decrypt": "nx run-many -t dotenvx:decrypt",
+    "dotenvx:encrypt": "nx run-many -t dotenvx:encrypt",
+    "format": "prettier --write ./**/*.{js,ts,tsx,json,css,md,yml,graphql,sql}",
+    "lint": "nx run-many -t lint",
+    "lint:fix": "nx run-many -t lint:fix",
+    "postinstall": "syncpack-format && syncpack-lint && husky install",
+    "precommit": "nx run-many -t precommit --parallel=1",
+    "syncpack:fix-mismatches": "syncpack-fix-mismatches",
+    "syncpack:format": "syncpack-format",
+    "syncpack:lint": "syncpack-lint",
+    "syncpack:list-mismatches": "syncpack-list-mismatches",
+    "syncpack:update": "syncpack-update",
+    "test": "NX_LOAD_DOT_ENV_FILES=false nx run-many -t test",
+    "test:e2e": "NX_LOAD_DOT_ENV_FILES=false nx run-many -t test:e2e",
+    "test:types": "nx run-many -t test:types",
+    "typecheck": "nx run-many -t typecheck"
+  },
+  "devDependencies": {
+    "@ianvs/prettier-plugin-sort-imports": "4.7.0",
+    "@swc/types": "0.1.25",
+    "husky": "9.1.7",
+    "nx": "21.6.3",
+    "prettier": "3.6.2",
+    "prettier-plugin-sql": "0.19.2",
+    "prettier-plugin-tailwindcss": "0.6.14",
+    "syncpack": "13.0.4"
+  },
+  "packageManager": "pnpm@9.4.0",
+  "pnpm": {
+    "peerDependencyRules": {
+      "ignoreMissing": [
+        "less",
+        "webpack",
+        "next",
+        "react-native",
+        "postcss"
+      ],
+      "allowAny": [
+        "typescript",
+        "vite",
+        "zod"
+      ],
+      "allowedVersions": {
+        "eslint": "9",
+        "@typescript-eslint/parser": "8"
+      }
+    }
+  },
+  "resolutions": {
+    "jackspeak": "2.1.1"
+  }
+}

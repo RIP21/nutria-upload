@@ -1,0 +1,101 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "extends": "nx/presets/npm.json",
+  "namedInputs": {
+    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "production": [
+      "default",
+      "!{projectRoot}/**/?(*.)+(spec|test).[jt]s?(x)?(.snap)",
+      "!{projectRoot}/.eslintrc.json",
+      "!{projectRoot}/.eslintrc.cjs",
+      "!{projectRoot}/.eslintrc.js",
+      "!{projectRoot}/tsconfig.spec.json",
+      "!{projectRoot}/jest.config.[jt]s",
+      "!{projectRoot}/vitest.config.[jt]s",
+      "!{projectRoot}/vitest.config.e2e.[jt]s"
+    ],
+    "sharedGlobals": [],
+    "environment": [{ "env": "ENV" }],
+    "env-test": ["{projectRoot}/.env.test"],
+    "env-local": ["{projectRoot}/.env.local"]
+  },
+  "targetDefaults": {
+    "dev": {
+      "cache": false,
+      "dependsOn": ["^build", "prebuild"]
+    },
+    "prebuild": {
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["production", "^production"],
+      "outputs": ["{projectRoot}/styled-system"]
+    },
+    "build": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": ["production", "^production", "env-local"],
+      "outputs": ["{projectRoot}/dist", "{projectRoot}/.next"]
+    },
+    "test": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": [
+        "default",
+        "^production",
+        "environment",
+        "env-test",
+        "{projectRoot}/vitest.config.ts"
+      ]
+    },
+    "test:e2e": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": [
+        "default",
+        "^production",
+        "environment",
+        "env-test",
+        "{projectRoot}/vitest.config.e2e.ts"
+      ]
+    },
+    "test:types": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": ["default", "^production"]
+    },
+    "lint": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": [
+        "default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore"
+      ],
+      "outputs": ["{projectRoot}/.eslintcache"]
+    },
+    "lint:fix": {
+      "cache": false,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": [
+        "default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.prettierrc",
+        "{workspaceRoot}/.prettierignore"
+      ]
+    },
+    "size-limit": {
+      "cache": true,
+      "dependsOn": ["^build", "build"],
+      "inputs": ["production", "^production"]
+    },
+    "typecheck": {
+      "cache": true,
+      "dependsOn": ["^build", "prebuild"],
+      "inputs": ["default", "^production"]
+    },
+    "dotenvx:encrypt": {
+      "cache": false
+    }
+  }
+}

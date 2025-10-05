@@ -1,0 +1,15 @@
+{
+  "restartable": "rs",
+  "ignore": [".git", "node_modules/**/node_modules"],
+  "delay": 500,
+  "verbose": false,
+  "quiet": true,
+  "execMap": {
+    "ts": "dotenvx run -f .env.local -- node --import @swc-node/register/esm-register --enable-source-maps"
+  },
+  "events": {
+    "restart": "echo 'App restarted due to:\n'$FILENAME'\"'"
+  },
+  "signal": "SIGKILL",
+  "watch": ["./**/*.ts"]
+}

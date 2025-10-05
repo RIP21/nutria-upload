@@ -1,0 +1,17 @@
+{
+  "name": "@nutria/tsconfig",
+  "description": "Nutria base tsconfig",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.12.2",
+    "pnpm": ">=8.0.0"
+  },
+  "dependencies": {
+    "@tsconfig/strictest": "2.0.6"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.9.3"
+  }
+}

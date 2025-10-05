@@ -1,0 +1,57 @@
+{
+  "dependencyTypes": ["dev", "engines", "peer", "prod"],
+  "sortFirst": [
+    "name",
+    "description",
+    "version",
+    "license",
+    "author",
+    "private",
+    "type",
+    "sideEffects",
+    "source",
+    "types",
+    "exports",
+    "imports",
+    "engines",
+    "scripts",
+    "dependencies",
+    "devDependencies",
+    "peerDependencies",
+    "peerDependencies"
+  ],
+  "customTypes": {
+    "engines": {
+      "path": "engines",
+      "strategy": "versionsByName"
+    }
+  },
+  "semverGroups": [
+    {
+      "label": "use ranges version numbers in peers and engines",
+      "packages": ["**"],
+      "dependencyTypes": ["peer", "engines"],
+      "dependencies": ["**"],
+      "range": ">="
+    },
+    {
+      "label": "use exact version numbers",
+      "packages": ["**"],
+      "dependencyTypes": ["prod", "dev"],
+      "dependencies": ["**"],
+      "range": ""
+    }
+  ],
+  "versionGroups": [
+    {
+      "dependencies": ["lodash", "ramda"],
+      "isBanned": true
+    },
+    {
+      "label": "Use workspace protocol when developing local packages",
+      "dependencies": ["$LOCAL"],
+      "dependencyTypes": ["dev", "prod", "peer"],
+      "pinVersion": "workspace:*"
+    }
+  ]
+}

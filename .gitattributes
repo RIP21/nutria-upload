@@ -1,0 +1,18 @@
+# Don't allow people to merge changes to these generated files, because the result
+# may be invalid.  You need to run "pnpm install" again.
+pnpm-lock.yaml               merge=binary
+
+# tsconfig JSON config files use JavaScript-style code comments.  The rule below prevents pedantic
+# syntax highlighters such as GitHub's from highlighting these comments as errors.  Your text editor
+# may also require a special configuration to allow comments in JSON.
+#
+#
+*.json                       linguist-language=JSON-with-Comments
+
+# Ignored files/folders when compressing a release
+.changeset export-ignore
+.github/workflows/nutria-*.yml export-ignore
+apps/portal export-ignore
+packages/ui export-ignore
+.env.* export-ignore
+scripts export-ignore
